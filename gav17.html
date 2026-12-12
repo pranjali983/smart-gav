@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Gav - Lokanchi Samsya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#FFF3E0}
+.top{background:linear-gradient(90deg,#FF0080,#FF8A00,#FFD600,#00E676,#00B0FF,#7C4DFF);padding:20px;display:flex;gap:15px;position:sticky;top:0}
+.logo{font-size:28px;font-weight:900;color:white;background:#000;padding:8px 14px;border-radius:12px}
+.logo span{color:#FFD600}
+.search{flex:1;display:flex}
+.search input{flex:1;padding:14px;border:3px solid #000;border-radius:25px 0 0 25px;font-size:16px}
+.search button{padding:14px 20px;background:#FFD600;border:3px solid #000;border-left:none;border-radius:0 25px 25px 0;font-size:18px}
+.btn{background:#000;color:#FFD600;padding:14px 18px;border:none;border-radius:25px;font-weight:900}
+.hero{background:linear-gradient(135deg,#7C4DFF,#FF0080);color:white;padding:40px;text-align:center}
+.hero h1{font-size:48px;text-shadow:3px 3px 0 #000}
+.hero p{font-size:20px;margin-top:10px}
+.main{padding:20px;max-width:1300px;margin:auto}
+h2{font-size:34px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:25px}
+.card{background:white;border-radius:25px;overflow:hidden;box-shadow:0 8px 20px #ccc;border:4px solid #fff}
+.card img{width:100%;height:320px;object-fit:cover}
+.card-info{padding:20px}
+.card-info h3{font-size:25px}
+.card-info p{font-size:17px;color:#555;margin-top:8px}
+.status{padding:7px 14px;border-radius:20px;color:white;font-weight:900;font-size:14px}
+.red{background:#FF1744} .orange{background:#FF9100} .green{background:#00C853}
+.game{background:linear-gradient(135deg,#000,#7C4DFF);color:white;padding:30px;border-radius:25px;margin-top:35px;text-align:center;border:4px solid #FFD600}
+.game h2{color:#FFD600}
+.score-box{font-size:28px;font-weight:900;background:white;color:#000;display:inline-block;padding:10px 25px;border-radius:15px;margin:12px 0}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:15px;margin-top:15px}
+.g-card{background:white;color:#000;padding:20px;border-radius:18px;cursor:pointer;font-weight:bold}
+.g-card .emoji{font-size:50px;display:block}
+.g-card.solved{background:#00E676;color:white}
+.game-btn{background:#FFD600;padding:14px 25px;border:none;border-radius:15px;font-weight:900;font-size:18px;margin-top:15px;cursor:pointer}
+.form{background:#FFF176;padding:30px;border-radius:25px;margin-top:35px;border:4px dashed #FF0080}
+.form input,.form select{width:100%;padding:15px;margin:8px 0;border:3px solid #000;border-radius:12px;font-size:17px}
+.cam-box{background:white;border:3px dashed #000;border-radius:18px;padding:18px;text-align:center}
+.cam-box label{background:#7C4DFF;color:white;padding:13px 22px;border-radius:12px;font-weight:900;cursor:pointer;display:inline-block}
+.cam-box input{display:none}
+#preview{width:100%;max-height:300px;border-radius:12px;margin-top:12px;display:none}
+.form button{width:100%;padding:16px;background:#FF0080;color:white;border:none;border-radius:12px;font-size:20px;font-weight:900;margin-top:10px}
+.footer{background:#000;color:white;text-align:center;padding:30px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="logo">▶ <span>Smart Gav</span></div>
+<div class="search"><input id="search" placeholder="🔍 Samsya shodha..." onkeyup="filter()"><button>🔍</button></div>
+<button class="btn" onclick="document.getElementById('game').scrollIntoView()">🎮 Game</button>
+<button class="btn" onclick="document.getElementById('form').scrollIntoView()">+ Samsya</button>
+</div>
+
+<div class="hero"><h1>🌾 SMART GAV 🌾<br>LOKANCHI SAMSYA</h1><p>Baburdi Ghumat - Lok Boltay, Gav Badaltoy!</p></div>
+
+<div class="main">
+<h2>📢 Gavkaryanchya Samsya 👇</h2>
+
+<div class="grid" id="list">
+<!-- TUJHE PHOTO ITHE TAK - pani.jpg, rasta.jpg etc. -->
+<div class="card"><img src="pani.jpg"><div class="card-info"><span class="status red">🔴 PENDING</span><h3>💧 Panyachi Samsya - Ward No. 2</h3><p>3 divas pasun pani aale nahi.</p></div></div>
+<div class="card"><img src="rasta.jpg"><div class="card-info"><span class="status orange">🟠 KAM CHALU</span><h3>🛣️ Rastyat Khadda - Main Road</h3><p>Shale javal khadda aahe.</p></div></div>
+<div class="card"><img src="light.jpg"><div class="card-info"><span class="status red">🔴 PENDING</span><h3>💡 Light Band - Mandir Road</h3><p>Ratri andhar asto.</p></div></div>
+<div class="card"><img src="kachra.jpg"><div class="card-info"><span class="status green">🟢 SOLVED ✅</span><h3>🗑️ Kachra Uचलla - Bus Stand</h3><p>Kachra uchalala gela.</p></div></div>
+</div>
+
+<div class="game" id="game">
+<h2>🎮 SMART SARPANCH GAME 🎮</h2>
+<p>Tu Sarpanch! Click karun Solve kar!</p>
+<div class="score-box">🏆 Score: <span id="score">0</span> | Solved: <span id="solved">0</span>/6</div>
+<div class="game-grid">
+<div class="g-card" onclick="solveGame(this,10)"><span class="emoji">💧</span>Pani<br>+10</div>
+<div class="g-card" onclick="solveGame(this,20)"><span class="emoji">🛣️</span>Rasta<br>+20</div>
+<div class="g-card" onclick="solveGame(this,15)"><span class="emoji">💡</span>Light<br>+15</div>
+<div class="g-card" onclick="solveGame(this,10)"><span class="emoji">🗑️</span>Kachra<br>+10</div>
+<div class="g-card" onclick="solveGame(this,25)"><span class="emoji">🏥</span>Doctor<br>+25</div>
+<div class="g-card" onclick="solveGame(this,30)"><span class="emoji">📶</span>Network<br>+30</div>
+</div>
+<p id="gameMsg" style="font-size:22px;font-weight:900;color:#FFD600;margin-top:12px"></p>
+<button class="game-btn" onclick="location.reload()">🔄 Parat Khela</button>
+</div>
+
+<div class="form" id="form">
+<h2>➕ Tumchi Samsya Takha + 📸 Photo</h2>
+<input id="title" placeholder="Samsya kay aahe?">
+<select><option>💧 Pani</option><option>🛣️ Rasta</option><option>💡 Light</option><option>🗑️ Kachra</option><option>Itar</option></select>
+<input id="name" placeholder="Tumche Naav">
+<div class="cam-box"><label for="camInput">📷 CAMERA UGHDA / PHOTO NIVDA</label><input type="file" id="camInput" accept="image/*" capture="camera" onchange="showPhoto(event)"><img id="preview"><p id="photoMsg" style="color:green;font-weight:bold"></p></div>
+<button onclick="add()">🚀 Samsya + Photo Pathva</button>
+<p id="msg" style="font-weight:bold;margin-top:10px"></p>
+</div>
+</div>
+
+<div class="footer">Made with ❤️ for <span style="color:#FFD600">Smart Baburdi Ghumat</span></div>
+
+<script>
+let photoURL="";
+function showPhoto(e){let f=e.target.files[0];if(f){photoURL=URL.createObjectURL(f);let p=document.getElementById('preview');p.src=photoURL;p.style.display="block";document.getElementById('photoMsg').innerText="✅ Photo Lagla!";}}
+function add(){let t=document.getElementById('title').value;let n=document.getElementById('name').value;if(t==""){alert("Samsya liha!");return;}let img=photoURL||"pani.jpg";document.getElementById('list').innerHTML+=`<div class="card"><img src="${img}"><div class="card-info"><span class="status red">🔴 PENDING</span><h3>${t}</h3><p>👤 ${n}</p></div></div>`;document.getElementById('msg').innerText="✅ Samsya Nondavli!";}
+function filter(){let v=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none"});}
+let score=0,solvedCount=0;
+function solveGame(el,pts){if(el.classList.contains('solved'))return;el.classList.add('solved');el.innerHTML="✅ SOLVED!<br>+"+pts;score+=pts;solvedCount++;document.getElementById('score').innerText=score;document.getElementById('solved').innerText=solvedCount;if(solvedCount==6){document.getElementById('gameMsg').innerText="🏆 TU BEST SARPANCH! Score: "+score;}}
+</script>
+</body>
+</html>
